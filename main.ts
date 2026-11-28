@@ -11,6 +11,7 @@ import { setFlagsFromString } from 'node:v8';
 // V8's incremental marking off, set before solve.js is imported so all of its work
 // runs under it (the house baseline runs with --no-incremental-marking, and an
 // entry may tune V8's flags the same way).
+// Verified 2026-11-28: two runs on the practice set write byte-identical answers.
 setFlagsFromString('--no-incremental-marking');
 
 /** solve.js, imported by its URL (a .js module carries no types) and typed by its contract. */
